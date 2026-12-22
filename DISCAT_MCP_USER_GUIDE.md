@@ -248,6 +248,14 @@ Bundled genre reference data from *Ishkur's Guide to Electronic Music* — 156 g
 
 ---
 
+### BPM and key in `track_search` ⚠️ *Documentation pending*
+
+> *Added to the database layer 2026-12-20; the MCP tool parameters are not wired up yet.*
+>
+> **What it does:** Track results will carry BPM, Camelot key, energy and where each came from (yours / Mixed In Key / DisCat Listen), with filters for a BPM range (optionally matching half/double tempo) and a key (optionally its mixable neighbours).
+
+---
+
 ### Credit search — `credit_search`
 
 *"What do I own with Masters At Work involved?"*
@@ -296,17 +304,17 @@ Returns all your Discogs folders with item counts, sorted largest first. Always 
 
 ---
 
-### Custom fields — `list_custom_fields` and `custom_field_search`
+### Custom fields — `custom_fields`
 
-*"Which records are marked for upgrade?"*
+*"Which records did I buy new?"*
 *"Show me everything with a custom field value."*
 
-If you use Discogs custom fields (e.g. **Upgrade**, **Price Paid**, **Sleeve Condition**), DisCat stores them locally and makes them searchable.
+If you use Discogs custom fields (e.g. **Bought New**, **Price Paid**, **Sleeve Condition**), DisCat stores them locally and makes them searchable.
 
-1. **`list_custom_fields`** — lists every custom field name currently in your database
-2. **`custom_field_search`** — finds all records with a given field value
+- **`custom_fields`** with no field name lists every custom field name in your database
+- with a field name (and optionally a value) it finds the records that have it
 
-Example: *"Show me all records tagged Upgrade=yes"* → Claude calls `custom_field_search(field_name="Upgrade", field_value="yes")`.
+Example: *"Show me all records tagged Bought New=yes"* → Claude calls `custom_fields(field_name="Bought New", field_value="yes")`.
 
 ---
 
@@ -641,8 +649,7 @@ Seller names in `seller_compare` must exactly match how they appear in `seller_c
 | `find_duplicates` | Releases you own more than one copy of | No |
 | `folder_list` | All folders with item counts | No |
 | `purchase_history` | Your order history with prices and conditions | No |
-| `list_custom_fields` | Custom field names in your database | No |
-| `custom_field_search` | Find records by custom field value | No |
+| `custom_fields` | Custom field names, or records by custom field value | No |
 | `wantlist_stats` | Wantlist summary with scan state breakdown | Scan stats only |
 | `wantlist_styles` | All style/genre tags in your wantlist with counts | No |
 | `wantlist_search` | Filter wantlist by query/style/genre/year/scan state | No |
@@ -699,7 +706,7 @@ For buying-run queries, `VG+` is the most common minimum for serious collectors.
 - *"What's my most expensive record?"*
 - *"Do I have any duplicates?"*
 - *"Show me everything in my Favourites folder."*
-- *"Which records are marked for upgrade?"*
+- *"Which records did I buy new?"*
 
 **Wantlist**
 - *"Summarise my wantlist."*

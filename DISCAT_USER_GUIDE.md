@@ -125,12 +125,12 @@ Click any column header to sort ▲/▼.
 
 Right-click → Edit Record opens a popup to edit artist, title, rating, folder, notes, and all custom fields. Changes are saved locally and synced to Discogs immediately via the API. Dropdown custom fields (e.g. Media Condition, Bought New) render as dropdowns; text fields render as text boxes.
 
-**Note on clearing dropdown values:** the Discogs API doesn't support blanking dropdown custom fields (any value sent must match a configured option). If you blank a dropdown in Edit Record, DisCat clears it locally and shows a notice that the Discogs side is unchanged. Workaround: define a "No" (or similar non-empty "off") option for the dropdown on Discogs — picking that value will sync cleanly. Affected fields: any single-option dropdown like `Upgrade`, `Bought New`, `Box Set`.
+**Note on clearing dropdown values:** the Discogs API doesn't support blanking dropdown custom fields (any value sent must match a configured option). If you blank a dropdown in Edit Record, DisCat clears it locally and shows a notice that the Discogs side is unchanged. Workaround: define a "No" (or similar non-empty "off") option for the dropdown on Discogs — picking that value will sync cleanly. Affected fields: any single-option dropdown like `Bought New`, `Box Set`.
 
 ### Change Release (Edit Record)
 
-The Record Info block in Edit Record has a **🔀 Change Release…**
-button to re-point a collection record at a different Discogs release (wrong
+The top strip of Edit Record has a **🔀 Change Release…**
+button (beside 🔄 Refresh Record Info) to re-point a collection record at a different Discogs release (wrong
 pressing added, or the Discogs entry was merged/split). Because Discogs has no API
 to change an instance's release, DisCat **adds a new instance for the chosen
 release and removes the old one**, carrying over your saved folder, rating, notes,
@@ -139,6 +139,18 @@ changed if it's invalid), then confirms — note the record gets a **new instanc
 and its **Date Added resets to today** (Discogs stamps that on add and it can't be
 preserved). The add always happens before the delete, so a failure can't lose the
 record.
+
+### Duplicate Record (Edit Record) ⚠️ *Documentation pending*
+
+> *This feature was added 2026-12-09. Full documentation to be written.*
+>
+> **What it does:** **📀 Duplicate…** (top strip of Edit Record, beside Change Release) adds another copy of the same release to your Discogs collection in the same folder — copying rating and the record-level fields (Year, Label, Style, Country, Catalog #, Format, Box Set) but leaving the per-copy ones blank (Media/Sleeve Condition, Price Paid, Purchase Order, Purchase Date, Bought New, Notes) — then opens the new copy in Edit Record so you can fill those in.
+
+### Cover Art in Edit Record ⚠️ *Documentation pending*
+
+> *This feature was added 2026-12-09. Full documentation to be written.*
+>
+> **What it does:** Shows the release's front cover at the top-right of Record Info, from the 📷 Fetch Covers cache; a release with no cached cover is downloaded once in the background and cached.
 
 ### Tracklist in Edit Record
 
@@ -149,6 +161,32 @@ Edit Record now shows the record's tracklist in a read-only monospace block betw
 > *This feature was added 2026-07-22. Full documentation to be written.*
 >
 > **What it does:** A dedicated Collection sub-tab listing every track across your whole collection (position, track title, track artist, duration, plus the owning record and its year/folder). Filters live as you type — matches track title, track artist, and record artist/title. Double-click a track to open the owning record in Edit Record; 🔄 Reload Tracks refreshes after a download. There's also a companion **🎵 incl. tracks** checkbox on the List Collection search row that makes the normal grid search match track names too.
+
+### BPM and key for every track ⚠️ *Documentation pending*
+
+> *This feature was added 2026-12-20. Full documentation to be written.*
+>
+> **What it does:** Each track can carry a BPM, a Camelot key and an energy rating from three places: values you type yourself, a Mixed In Key import, and DisCat Listen needle-drops. By default your own value wins, then Mixed In Key, then Listen; you can pick which one counts for any track, separately for key and BPM. A Listen reading that disagrees with Mixed In Key is flagged. **🎵 Track Search** now shows Key, BPM, Energy and From columns (From `⚠️` = sources disagree) with filters for a BPM range (optionally half/double tempo, and **within pitch ±8%** — tick it and type one BPM in the first box to list every track your pitch fader can bring to that tempo, or a range for any overlap; the % is adjustable and remembered), a Camelot key (optionally + mixable keys), and "only tracks with key or BPM". (Picking the source and typing your own values in Edit Record are still to come.)
+
+### 🎧 Mixed In Key import ⚠️ *Documentation pending*
+
+> *This feature was added 2026-12-20. Full documentation to be written.*
+>
+> **What it does:** Reads a Mixed In Key CSV export and links each digital file to the vinyl cut it's a copy of, using the cat# + position in MIK's Grouping field and checking the title is the same mix. Sure matches link automatically, close ones wait for you to accept or reject, and the rest are kept as digital-only tracks. Re-importing keeps your decisions. On the 🎵 Track Search tab: **🎧 Import Mixed In Key…** and **🎧 Mixed In Key Links**, a review list filtered by ❓ To check / 🔗 Auto-linked / ✅ Confirmed / ❌ Rejected / 💾 Digital only, with ✅ Accept Link, ❌ Not This Cut and 🔗 Link to… (search any track). Only 🔗 and ✅ links give a track its MIK values.
+>
+> **Which export:** either MIK's playlist export or its whole-library export (`Library.csv`). The library export rounds BPM to whole numbers and has no key-confidence column; a file you imported before keeps its one-decimal BPM. If your music folder has moved since the last import (say from `E:\Music` to the Desktop), files are recognised by name, artist and title and keep their links.
+>
+> **Working through the list:** tick rows in the ☐ column (click its heading to tick every row shown, Space ticks the highlighted rows); the buttons act on the ticked rows, or on the highlighted ones when nothing is ticked. Click any heading to sort (again to reverse). **Fixing a BPM:** MIK sometimes reads jungle and hardcore at half tempo (80 instead of 160). Sort by BPM, tick the wrong ones and press **×2** — the same corrections as DisCat Listen are there: **÷2 ×2 ×¾ ×⅔ ×4/3 ×3/2**, for breakbeats MIK locked onto wrongly — or **Set…** to type it (**↩ MIK's BPM** undoes). A preview lists every file with its BPM now and the new BPM — values that would land outside 40–300 or wouldn't change are greyed and left alone — and nothing is saved until you press **💾 Save**. A fixed BPM shows `✎` with MIK's own value beside it, is kept when you import again (dropped once MIK itself agrees), and is what gets sent to Discogs. The library export already has most tracks the older export read at half tempo the right way up.
+>
+> **MIK values go to Discogs too.** Every linked track's MIK key and BPM is written into the record's **Track BPM/Key** field alongside the Listen readings, tagged `MIK` — e.g. `A1 170.2 3B | B1 172 11A MIK` — so DisCat (and DisCat Listen) on your other computer get them at the next download or Sync Custom Fields. It happens by itself after an import and whenever you ✅ accept, ❌ reject or 🔗 link a track; progress shows at the top of Track Search and under the Mixed In Key Links list. The computer you import MIK files on decides the MIK entries: rejecting a link there removes that entry from Discogs and then from the other computer. Sends never overwrite the other computer's entries — each one reads the field from Discogs first and keeps what's there. Anything not sent (not logged in, Discogs down) waits and goes at DisCat's next start or your next MIK change.
+
+### DisCat Listen (separate tool) ⚠️ *Documentation pending*
+
+> *This tool was added 2026-12-20. Full documentation to be written.*
+>
+> **What it does:** Play a record into your mixer or audio interface and Listen measures its BPM and Camelot key, corrected for pitch fader and 33/45 speed, then saves it against that track in DisCat. Start it with **🎧 Open DisCat Listen** on the 🎵 Track Search tab (the build puts it in `tools\listen` beside DisCat.exe; first launch installs its libraries). The record list shows which tracks are done and hides finished records; Mixed In Key tracks are greyed. Breakbeat readings off by a beat-and-a-half ratio are corrected (×¾ ×⅔ ×4/3 ×3/2, also as buttons); a BPM outside the range is red and can't be saved; Discogs' speed is shown under the settings; **Keep recordings (WAV)** saves each capture. See `tools/listen/README.md`.
+>
+> **Readings reach every DisCat through Discogs.** Each Save also writes the record's readings into its **Track BPM/Key** custom field on Discogs, e.g. `A1 170.2 3B | A2 174.1 4A ×3/4 | AA 169.7 3A` (`×3/4` = tempo correction applied). It's sent in the background with DisCat's Discogs login (the line under the Database bar says how it went); if Discogs can't be reached it's kept and retried every five minutes and at the next start. DisCat on another computer picks the readings up at its next download or **Sync Custom Fields**, and you can type or correct entries in Edit Record. Reading the field only adds or updates the tracks it names — it never deletes a Listen reading. The same field carries Mixed In Key values tagged `MIK` (see Mixed In Key import above), and a Save keeps those. **Setup:** create a text custom field named exactly `Track BPM/Key` in Discogs Collection Settings.
 
 ### 👤 Credit search — remixers, producers and aliases
 
@@ -203,15 +241,13 @@ to the web companion at `GET /api/credits/search`.
 
 The `Purchase Order` custom field in Edit Record's My Collection section is read-only by default (so a Discogs marketplace order link can't be accidentally overwritten) but unlockable via a checkbox: **✏️ Edit manually (for non-Discogs purchases)**. Tick it and the read-only label is replaced with an editable text box pre-populated with the current value, letting you log a Bandcamp / indie shop / record store invoice reference. Save round-trips through the normal custom-field sync path: stored locally and pushed to Discogs. Untick (or never tick) and the field stays at its current value — no spurious sync events. Intended for collections that mix Discogs marketplace orders with purchases from other sources.
 
-### Upgrade → Wantlist auto-mirror
+### Upgrade field (removed)
 
-Marking the `Upgrade` custom field as `yes` (in Edit Record or via Field Sync → Execute) automatically PUTs the release onto your Discogs wantlist. Clearing the flag (to `No`, blank, or any other value) prompts to remove the release from your wantlist. Adds are silent; removes always confirm. Decline-on-remove leaves the wantlist alone but still syncs the Upgrade clear.
-
-**Note:** Wantlist add/remove only fires when the Upgrade field POST itself succeeds on Discogs — so if you blank an Upgrade dropdown (which Discogs rejects, see above), the wantlist is left alone too. To actually remove a want via this flow, set the dropdown to a real `No` option rather than blanking it. The `Sync Custom Fields → fresh` path does NOT trigger wantlist changes (use the Discogs website directly if you flipped Upgrade there).
+The `Upgrade` custom field, its List Collection column, the **⬆ Upgrade only** filter and the wantlist auto-mirror were removed in December 2026 to free a custom-field slot (Discogs allows 15) for **Track BPM/Key** — see DisCat Listen below. Records you had flagged keep their wantlist entries; manage them on the 📜 My Wantlist tab.
 
 ### Copy as JSON
 
-Right-click → 📋 Copy as JSON copies the full record details to your clipboard as pretty-printed JSON, ready to paste into Gemini, ChatGPT, Claude, or any other LLM for ad-hoc Q&A about the record. The payload includes every collection column (artist, title, year, label, catno, folder, rating, notes, dates), unpacked metadata (genres, styles, country, tracklist, credits, lowest price, num for sale, community have/want counts), all custom fields (Upgrade, Bought New, Price Paid, etc.), purchase details (price, currency, date, seller, order, media/sleeve condition), and market stats if cached. A confirmation popup shows the byte count so you can see how big the paste will be before sending.
+Right-click → 📋 Copy as JSON copies the full record details to your clipboard as pretty-printed JSON, ready to paste into Gemini, ChatGPT, Claude, or any other LLM for ad-hoc Q&A about the record. The payload includes every collection column (artist, title, year, label, catno, folder, rating, notes, dates), unpacked metadata (genres, styles, country, tracklist, credits, lowest price, num for sale, community have/want counts), all custom fields (Bought New, Price Paid, Track BPM/Key, etc.), purchase details (price, currency, date, seller, order, media/sleeve condition), and market stats if cached. A confirmation popup shows the byte count so you can see how big the paste will be before sending.
 
 ### Delete Record
 
@@ -266,7 +302,7 @@ Country, Catalog #, Format** (Catalog # and Format are new
 columns, default-visible). Only **Artist, Title, Folder, Date
 Added** come from Discogs basic_information; **Price Paid** stays
 as the linked purchase-order price with the `Price Paid` custom
-field as a fallback; **Upgrade** stays as a custom field. A blank
+field as a fallback. A blank
 cell now means "this custom field is unpopulated for this
 record" — i.e. a real backfill target. Pair this with the new
 Custom Field Audit panel (in the Organise Fields tab) to see
